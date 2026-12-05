@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuickBite POS</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+
+        <div class="logo-area">
+            <div class="logo-icon">🍔</div>
+
+            <div>
+                <h2>QuickBite</h2>
+                <span>POS SYSTEM</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#dashboard" class="nav-item active">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="#menu" class="nav-item">
+                <span>🛒</span>
+                Point of Sale
+            </a>
+
+            <a href="#history" class="nav-item">
+                <span>🧾</span>
+                Sales History
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="online-status">
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>System Online</strong>
+                    <small>Ready to serve</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div class="header-left">
+
+                <button class="mobile-menu" onclick="toggleSidebar()">
+                    ☰
+                </button>
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Manage your orders and sales</p>
+                </div>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <div class="header-date">
+                    📅
+                    <span id="currentDate"></span>
+                </div>
+
+                <div class="user-profile">
+
+                    <div class="avatar">
+                        A
+                    </div>
+
+                    <div class="user-info">
+                        <strong>Admin</strong>
+                        <span>Cashier</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboard" class="dashboard-section">
+
+            <div class="welcome">
+
+                <div>
+                    <span class="small-label">WELCOME BACK 👋</span>
+
+                    <h2>Good morning, Admin!</h2>
+
+                    <p>
+                        Here's what's happening with your store today.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- STAT CARDS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon sales-icon">
+                        ₱
+                    </div>
+
+                    <div class="stat-info">
+                        <span>Today's Sales</span>
+
+                        <h3>
+                            ₱<span id="dailySales">0</span>
+                        </h3>
+
+                        <small>Sales revenue</small>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon transaction-icon">
+                        🧾
+                    </div>
+
+                    <div class="stat-info">
+                        <span>Transactions</span>
+
+                        <h3 id="totalTransactions">
+                            0
+                        </h3>
+
+                        <small>Total transactions</small>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon product-icon">
+                        📦
+                    </div>
+
+                    <div class="stat-info">
+                        <span>Products Sold</span>
+
+                        <h3 id="productsSold">
+                            0
+                        </h3>
+
+                        <small>Items sold</small>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon top-icon">
+                        ⭐
+                    </div>
+
+                    <div class="stat-info">
+                        <span>Top Product</span>
+
+                        <h3 id="topProduct">
+                            —
+                        </h3>
+
+                        <small>Best seller</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= POS AREA ================= -->
+
+        <section id="menu" class="pos-section">
+
+            <!-- PRODUCTS -->
+
+            <div class="products-area">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="small-label">MENU</span>
+
+                        <h2>Popular Products</h2>
+                    </div>
+
+                    <div class="product-count">
+                        6 Products
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT GRID -->
+
+                <div class="product-grid">
+
+
+                    <!-- BURGER -->
+
+                    <button
+                        class="product-card"
+                        onclick="addItem('Burger', 100)"
+                        type="button">
+
+                        <div class="product-image burger-bg">
+                            <span>🍔</span>
+                        </div>
+
+                        <div class="product-details">
+
+                            <div>
+                                <h3>Burger</h3>
+                                <p>Classic burger</p>
+                            </div>
+
+                            <strong>₱100</strong>
+
+                        </div>
+
+                        <div class="add-product">
+                            + Add to Order
+                        </div>
+
+                    </button>
+
+
+                    <!-- FRIES -->
+
+                    <button
+                        class="product-card"
+                        onclick="addItem('Fries', 50)"
+                        type="button">
+
+                        <div class="product-image fries-bg">
+                            <span>🍟</span>
+                        </div>
+
+                        <div class="product-details">
+
+                            <div>
+                                <h3>Fries</h3>
+                                <p>Crispy golden fries</p>
+                            </div>
+
+                            <strong>₱50</strong>
+
+                        </div>
+
+                        <div class="add-product">
+                            + Add to Order
+                        </div>
+
+                    </button>
+
+
+                    <!-- COKE -->
+
+                    <button
+                        class="product-card"
+                        onclick="addItem('Coke', 30)"
+                        type="button">
+
+                        <div class="product-image coke-bg">
+                            <span>🥤</span>
+                        </div>
+
+                        <div class="product-details">
+
+                            <div>
+                                <h3>Coke</h3>
+                                <p>Refreshing drink</p>
+                            </div>
+
+                            <strong>₱30</strong>
+
+                        </div>
+
+                        <div class="add-product">
+                            + Add to Order
+                        </div>
+
+                    </button>
+
+
+                    <!-- PIZZA -->
+
+                    <button
+                        class="product-card"
+                        onclick="addItem('Pizza', 150)"
+                        type="button">
+
+                        <div class="product-image pizza-bg">
+                            <span>🍕</span>
+                        </div>
+
+                        <div class="product-details">
+
+                            <div>
+                                <h3>Pizza</h3>
+                                <p>Cheesy pizza</p>
+                            </div>
+
+                            <strong>₱150</strong>
+
+                        </div>
+
+                        <div class="add-product">
+                            + Add to Order
+                        </div>
+
+                    </button>
+
+
+                    <!-- HOTDOG -->
+
+                    <button
+                        class="product-card"
+                        onclick="addItem('Hotdog', 60)"
+                        type="button">
+
+                        <div class="product-image hotdog-bg">
+                            <span>🌭</span>
+                        </div>
+
+                        <div class="product-details">
+
+                            <div>
+                                <h3>Hotdog</h3>
+                                <p>Grilled hotdog</p>
+                            </div>
+
+                            <strong>₱60</strong>
+
+                        </div>
+
+                        <div class="add-product">
+                            + Add to Order
+                        </div>
+
+                    </button>
+
+
+                    <!-- CHICKEN -->
+
+                    <button
+                        class="product-card"
+                        onclick="addItem('Chicken', 120)"
+                        type="button">
+
+                        <div class="product-image chicken-bg">
+                            <span>🍗</span>
+                        </div>
+
+                        <div class="product-details">
+
+                            <div>
+                                <h3>Chicken</h3>
+                                <p>Crispy fried chicken</p>
+                            </div>
+
+                            <strong>₱120</strong>
+
+                        </div>
+
+                        <div class="add-product">
+                            + Add to Order
+                        </div>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= CURRENT ORDER ================= -->
+
+            <div class="order-card">
+
+                <div class="order-header">
+
+                    <div>
+
+                        <span class="small-label">
+                            CURRENT ORDER
+                        </span>
+
+                        <h2>Your Order</h2>
+
+                    </div>
+
+                    <button
+                        class="clear-btn"
+                        onclick="clearOrders()">
+
+                        Clear
+
+                    </button>
+
+                </div>
+
+
+                <div class="order-list-container">
+
+                    <ul id="orderList"></ul>
+
+                </div>
+
+
+                <div class="order-summary">
+
+                    <div class="summary-row">
+
+                        <span>Subtotal</span>
+
+                        <strong>
+                            ₱<span id="total">0</span>
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-line"></div>
+
+                    <div class="total-row">
+
+                        <span>Total</span>
+
+                        <strong>
+                            ₱<span id="orderTotal">0</span>
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PAYMENT -->
+
+                <div class="payment-section">
+
+                    <label for="paymentInput">
+                        Payment
+                    </label>
+
+                    <div class="payment-input">
+
+                        <span>₱</span>
+
+                        <input
+                            type="number"
+                            id="paymentInput"
+                            placeholder="Enter payment amount"
+                            min="0"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- CHANGE -->
+
+                <div class="change-box">
+
+                    <span>Change</span>
+
+                    <strong>
+                        ₱<span id="change">0</span>
+                    </strong>
+
+                </div>
+
+
+                <!-- CHECKOUT -->
+
+                <button
+                    class="checkout-btn"
+                    onclick="checkOut()">
+
+                    <span>Complete Order</span>
+
+                    <span>→</span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RECEIPT + HISTORY ================= -->
+
+        <section class="bottom-grid">
+
+
+            <!-- RECEIPT -->
+
+            <div class="panel receipt-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <span class="small-label">
+                            PREVIEW
+                        </span>
+
+                        <h2>Receipt</h2>
+                    </div>
+
+                    <button
+                        class="print-btn"
+                        onclick="printReceipt()">
+
+                        🖨 Print
+
+                    </button>
+
+                </div>
+
+
+                <div class="receipt-paper">
+
+                    <div class="receipt-logo">
+
+                        <div class="receipt-logo-icon">
+                            🍔
+                        </div>
+
+                        <h3>QUICKBITE</h3>
+
+                        <span>POINT OF SALE</span>
+
+                    </div>
+
+                    <div class="receipt-divider"></div>
+
+                    <pre id="receiptText">No orders yet.</pre>
+
+                </div>
+
+            </div>
+
+
+            <!-- HISTORY -->
+
+            <div
+                class="panel history-panel"
+                id="history">
+
+                <div class="panel-header">
+
+                    <div>
+                        <span class="small-label">
+                            TRANSACTIONS
+                        </span>
+
+                        <h2>Sales History</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <div class="history-search">
+
+                    <span>🔎</span>
+
+                    <input
+                        type="text"
+                        id="historySearch"
+                        placeholder="Search transaction..."
+                        oninput="searchHistory()"
+                    >
+
+                </div>
+
+
+                <ul id="historyList"></ul>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================= TRANSACTION DETAILS ================= -->
+
+        <section class="panel transaction-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <span class="small-label">
+                        DETAILS
+                    </span>
+
+                    <h2>Transaction Details</h2>
+                </div>
+
+            </div>
+
+
+            <div class="transaction-content">
+
+                <pre id="transactionDetails">
+Select a transaction from the sales history.
+                </pre>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                © 2026 QuickBite POS System
+            </p>
+
+            <span>
+                Simple • Fast • Reliable
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
